@@ -1,0 +1,117 @@
+<section class="projects-hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Mis <span class="text-gradient">Proyectos</span></h1>
+      <p class="hero-description">
+        Una colección de proyectos desarrollados durante mi formación y experiencia profesional.
+        Desde aplicaciones web completas hasta análisis de datos y desarrollo de juegos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="featured-projects">
+  <div class="container">
+    <div class="section-header">
+      <h2>Proyectos <span class="text-gradient">Destacados</span></h2>
+      <p>Trabajos más significativos que demuestran mis habilidades en desarrollo full-stack y análisis de datos</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card featured" *ngFor="let project of featuredProjects">
+        <div class="project-image">
+          <div class="image-placeholder" [ngClass]="{'code-bg': project.id === 1, 'data-bg': project.id === 2}">
+            <i class="fas" [class.fa-code]="project.id === 1" [class.fa-chart-line]="project.id === 2"></i>
+          </div>
+          <div class="project-overlay">
+            <div class="project-actions">
+              <a [href]="project.githubUrl" class="btn btn-primary" target="_blank">
+                <i class="fab fa-github"></i>
+                Ver Código
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+
+          <div class="project-features" *ngIf="project.id === 1">
+            <h4>Funcionalidades clave:</h4>
+            <ul>
+              <li>Sistema de roles (Admin, Técnico, Usuario)</li>
+              <li>Dashboard con estadísticas y gráficas</li>
+              <li>Gestión completa de incidencias</li>
+              <li>Control de accesos y permisos</li>
+            </ul>
+          </div>
+
+          <div class="project-features" *ngIf="project.id === 2">
+            <h4>Características principales:</h4>
+            <ul>
+              <li>Análisis de datos de RNA-seq</li>
+              <li>Volcano Plots y expresión génica</li>
+              <li>Análisis GSEA de pathways</li>
+              <li>Exportación de gráficos para informes</li>
+            </ul>
+          </div>
+
+          <div class="project-technologies">
+            <span class="tech-tag" *ngFor="let tech of project.technologies">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="other-projects">
+  <div class="container">
+    <div class="section-header">
+      <h2>Otros <span class="text-gradient">Proyectos</span></h2>
+      <p>Proyectos académicos y personales que complementan mi experiencia técnica</p>
+    </div>
+
+    <div class="projects-grid compact">
+      <div class="project-card" *ngFor="let project of otherProjects">
+        <div class="project-header">
+          <div class="project-icon">
+            <i class="fas" [class.fa-film]="project.id === 3" [class.fa-gamepad]="project.id === 4"></i>
+          </div>
+          <div class="project-links">
+            <a [href]="project.githubUrl" class="project-link" target="_blank">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+
+          <div class="project-technologies">
+            <span class="tech-tag" *ngFor="let tech of project.technologies">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-cta">
+  <div class="container">
+    <div class="cta-content">
+      <h2>¿Interesado en ver más?</h2>
+      <p>Visita mi GitHub para explorar todos mis proyectos y contribuciones</p>
+      <a href="https://github.com/04perezmario44" class="btn btn-primary" target="_blank">
+        <i class="fab fa-github"></i>
+        Ver GitHub
+      </a>
+    </div>
+  </div>
+</section>

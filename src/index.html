@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mario Pérez - Ingeniero Informático | Data Scientist</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mario Pérez - Ingeniero Informático especializado en desarrollo web y data science. Portfolio personal con proyectos y experiencia.">
+  <meta name="keywords" content="Mario Pérez, ingeniero informático, desarrollador web, data science, portfolio, Angular, React, Python">
+  <meta name="author" content="Mario Pérez Gómez">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mario Pérez - Ingeniero Informático | Data Scientist">
+  <meta property="og:description" content="Portfolio personal de Mario Pérez, ingeniero informático especializado en desarrollo web y data science.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marioperez.dev">
+  <!-- <meta property="og:image" content="https://marioperez.dev/assets/images/og-image.jpg"> -->
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mario Pérez - Ingeniero Informático | Data Scientist">
+  <meta name="twitter:description" content="Portfolio personal de Mario Pérez, ingeniero informático especializado en desarrollo web y data science.">
+  <!-- <meta name="twitter:image" content="https://marioperez.dev/assets/images/twitter-image.jpg"> -->
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Preload critical resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://kit.fontawesome.com">
+  
+  <style>
+    /* Critical CSS for above-the-fold content */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-screen">
+    <div class="loader"></div>
+  </div>
+  
+  <app-root></app-root>
+  
+  <script>
+    // Remove loading screen when app is ready
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.querySelector('.loading-screen').style.opacity = '0';
+        setTimeout(function() {
+          document.querySelector('.loading-screen').style.display = 'none';
+        }, 500);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
